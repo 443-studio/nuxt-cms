@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v0.12.5
+
+[compare changes](https://github.com/443-studio/nuxt-cms/compare/v0.12.4...v0.12.5)
+
+### 🩹 Fixes
+
+- Translatable text falls back to any filled locale ([b7f1504](https://github.com/443-studio/nuxt-cms/commit/b7f1504))
+
+### ❤️ Contributors
+
+- Edoardo Alberti <edoalberti99@gmail.com>
+
 ## v0.12.4
 
 [compare changes](https://github.com/443-studio/nuxt-cms/compare/v0.12.3...v0.12.4)
