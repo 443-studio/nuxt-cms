@@ -55,6 +55,7 @@ import {
    mediaPublicUrl,
    mediaTypeFor,
    pickTranslatedMedia,
+   pickTranslatedText,
    previewGrantAllows,
    publicBlocks,
    readLinkValue,
@@ -215,8 +216,7 @@ function localizeRow(entry: CmsEntry, row: Record<string, unknown>, locale: stri
          result[key] = pickTranslatedMedia(media, locale, defaultLocale)
          continue
       }
-      const value = row[key] as Record<string, string> | null | undefined
-      result[key] = value?.[locale] ?? value?.[defaultLocale] ?? null
+      result[key] = pickTranslatedText(row[key], locale, defaultLocale)
    }
    for (const [key, field] of Object.entries(fields)) {
       if (isPrivateField(field)) continue

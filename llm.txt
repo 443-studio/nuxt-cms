@@ -341,7 +341,7 @@ Behavior:
 - `createdAt` / `updatedAt` are ISO 8601 UTC strings on every driver.
 - Entries with `drafts: true` only return `published` rows (drafts are invisible to the API). Content entries also hide published items whose `publishedAt` is in the future.
 - Fields with `private: true` are not in the schema at all: they cannot be selected, filtered or sorted on.
-- `locale` omitted → default locale; unknown locale → error; missing translation → falls back to default locale.
+- `locale` omitted → default locale; unknown locale → error; missing translation → falls back to default locale, then to any locale that has a value (empty or whitespace-only text counts as missing).
 - Relations resolve nested entries (localized with the parent's locale); a required many-to-one pointing to a drafted entry can still be null.
 
 ## 4. SEO

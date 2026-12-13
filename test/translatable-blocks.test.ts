@@ -51,6 +51,13 @@ describe('block localization', () => {
       ])
    })
 
+   it('falls back to any filled locale when the default is missing', () => {
+      const items = [{ type: 'hero', heading: { en: '', it: 'Benvenuto' } }]
+      expect(localize(bodyField(), items, 'de')).toEqual([
+         { type: 'hero', heading: 'Benvenuto', image: null },
+      ])
+   })
+
    it('resolves a missing value to null', () => {
       const items = [{ type: 'hero', heading: null }]
       expect(localize(bodyField(), items, 'it')).toEqual([

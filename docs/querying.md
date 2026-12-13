@@ -328,7 +328,8 @@ cta { href label newTab external entry id }
   path. For a content item it is the item path in the requested `locale` (from the entry
   `route`). It is `null` when the target was deleted, is a draft or is scheduled, so the site never
   links to an item it cannot show.
-- **`label`**: the link text in the requested locale (falls back to the default locale), or `null`.
+- **`label`**: the link text in the requested locale (falls back to the default locale, then to
+  any locale that has one), or `null`.
 - **`newTab`**: open in a new tab. **`external`**: the address has a scheme (`https:`, `mailto:`,
   `tel:`), as opposed to a site path or anchor.
 - **`entry`** / **`id`**: the internal target, `null` for addresses.
@@ -504,7 +505,8 @@ const { data } = useCms(`query ($cat: String!) {
 - Fields declared with [`private: true`](schema.md#private-fields) are absent from the schema
   entirely: they cannot be selected, filtered or sorted on, and introspection does not list them.
 - `locale` omitted → `defaultLocale`; unknown locale → error; missing translation → falls back to
-  `defaultLocale`.
+  `defaultLocale`, then to any locale that has a value (empty or whitespace-only text counts as
+  missing).
 - Relations resolve nested entries (localized with the parent's `locale`). A required many-to-one
   pointing to a drafted (unpublished) entry can still resolve to `null`.
 - Query nesting depth is capped by `cms.graphql.maxDepth` (default 8); deeper queries are rejected.

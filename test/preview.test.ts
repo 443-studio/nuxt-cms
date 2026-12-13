@@ -1066,6 +1066,13 @@ describe('preview data', () => {
       expect((item.body as unknown[]).length).toBe(2)
    })
 
+   it('falls back to any filled locale for translatable text like GraphQL', () => {
+      const stored = { ...values, title: { en: ' ', it: 'Primavera' }, excerpt: { en: '' } }
+      const item = previewItem(news.fields, stored, 'de', 'en', {})
+      expect(item.title).toBe('Primavera')
+      expect(item.excerpt).toBeNull()
+   })
+
    it('summarizes a block from its first text field', () => {
       const text = body.blocks!.text!
       expect(blockSummary(text, values.body[0]!, 'it', 'en')).toBe('Ciao')

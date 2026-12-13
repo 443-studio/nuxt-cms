@@ -28,6 +28,7 @@ import {
    mediaPublicUrl,
    mediaTypeForKey,
    pickTranslatedMedia,
+   pickTranslatedText,
    resolveBlocksMedia,
    linkDisplayText,
    resolveCmsLink,
@@ -586,8 +587,7 @@ export function previewItem(
             : value
          item[key] = typeof mediaKey === 'string' && mediaKey ? media[mediaKey] ?? null : null
       } else if (isTranslatableField(field)) {
-         const translations = decodeTranslatableValue(value, defaultLocale)
-         item[key] = translations?.[locale] ?? translations?.[defaultLocale] ?? null
+         item[key] = pickTranslatedText(value, locale, defaultLocale)
       } else {
          item[key] = value
       }

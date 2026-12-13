@@ -478,6 +478,22 @@ export function pickTranslatedMedia(
    return values[locale] || values[defaultLocale] || Object.values(values).find(Boolean) || null
 }
 
+function isFilledText(value: unknown): value is string {
+   return typeof value === 'string' && value.trim() !== ''
+}
+
+export function pickTranslatedText(
+   value: unknown,
+   locale: string,
+   defaultLocale: string
+): string | null {
+   const values = decodeTranslatableValue(value, defaultLocale)
+   if (!values) return null
+   return (
+      [values[locale], values[defaultLocale], ...Object.values(values)].find(isFilledText) ?? null
+   )
+}
+
 export function translatableMediaKeys(entry: EntryLike): string[] {
    return Object.entries(entryFieldsFor(entry))
       .filter(([, field]) => isTranslatableMediaField(field))
@@ -622,7 +638,7 @@ export function localizeBlock(
       const values = decodeTranslatableValue(localized[key], defaultLocale)
       localized[key] = isTranslatableMediaField(block.fields[key]!)
          ? pickTranslatedMedia(values, locale, defaultLocale)
-         : values?.[locale] ?? values?.[defaultLocale] ?? null
+         : pickTranslatedText(values, locale, defaultLocale)
    }
    return localized
 }
